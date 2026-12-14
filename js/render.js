@@ -1,12 +1,10 @@
-
- // js/render.js
+// js/render.js
 
 import { state, STAGES } from "./state.js";
 
 
 // Create an HTML element and add text safely
 function createElement(tagName, className, text = "") {
-
     const element = document.createElement(tagName);
 
     if (className) {
@@ -21,7 +19,6 @@ function createElement(tagName, className, text = "") {
 
 // Convert YYYY-MM-DD into a readable date
 function formatDate(dateString) {
-
     if (!dateString) {
         return "Not applied";
     }
@@ -42,12 +39,17 @@ function formatDate(dateString) {
 
 // Create one application card
 function createCard(application) {
-
-    // Main card element
     const card = createElement("article", "card");
 
-    // Store the application's ID on the card
     card.dataset.id = application.id;
+
+    // Make the card keyboard accessible
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute(
+        "aria-label",
+        `Edit ${application.company} - ${application.role}`
+    );
 
 
     // Card top section
@@ -71,16 +73,11 @@ function createCard(application) {
         application.role
     );
 
-
     cardHeading.append(company, role);
 
 
-    // Three-dot menu (visual placeholder for a future feature)
-    const menu = createElement(
-        "span",
-        "card__menu",
-        "···"
-    );
+    // Three-dot menu placeholder
+    const menu = createElement("span", "card__menu", "···");
 
     menu.setAttribute("aria-hidden", "true");
 
@@ -103,7 +100,7 @@ function createCard(application) {
     );
 
 
-    // Card badges container
+    // Badges container
     const badges = createElement("div", "card__badges");
 
 
@@ -123,7 +120,6 @@ function createCard(application) {
         `badge badge--${priority}`,
         `${priority.charAt(0).toUpperCase()}${priority.slice(1)} priority`
     );
-
 
     badges.append(sourceBadge, priorityBadge);
 
@@ -154,11 +150,10 @@ function createCard(application) {
         );
     }
 
-
     footer.append(dateLabel, dateValue);
 
 
-    // Add all sections to the card
+    // Assemble the card
     card.append(
         cardTop,
         location,
@@ -167,38 +162,30 @@ function createCard(application) {
         footer
     );
 
-
     return card;
 }
 
 
 // Render all five pipeline columns
 export function render() {
-
-    // Find the main pipeline container
     const pipeline = document.getElementById("pipeline");
 
-    // Stop if the container does not exist
     if (!pipeline) {
         console.error("Pipeline container was not found.");
         return;
     }
 
-
-    // Remove the previous board content
     pipeline.replaceChildren();
 
 
-    // Loop through all five stages
+    // Render each fixed stage
     STAGES.forEach(stage => {
-
-        // Get applications belonging to this stage
         const stageApplications = state.applications.filter(
             application => application.stage === stage.id
         );
 
 
-        // Create the column
+        // Column
         const column = createElement(
             "section",
             "pipeline__column"
@@ -210,14 +197,12 @@ export function render() {
         );
 
 
-        // Create column header
+        // Column header
         const columnHeader = createElement(
             "header",
             "column-header"
         );
 
-
-        // Header title group
         const titleGroup = createElement(
             "div",
             "column-header__title-group"
@@ -242,45 +227,36 @@ export function render() {
 
         stageTitle.id = `${stage.id}-title`;
 
-
         titleGroup.append(stageDot, stageTitle);
 
 
-        // Number of applications in this stage
+        // Application count
         const count = createElement(
             "span",
             "column-header__count",
             String(stageApplications.length)
         );
 
-
         columnHeader.append(titleGroup, count);
 
 
-        // Container for application cards
+        // Cards container
         const cardsContainer = createElement(
             "div",
             "column__cards"
         );
 
 
-        // Create a card for every application in this stage
+        // Render applications in this stage
         stageApplications.forEach(application => {
-
             const card = createCard(application);
 
             cardsContainer.append(card);
-
         });
 
 
-        // Add header and cards to the column
         column.append(columnHeader, cardsContainer);
 
-
-        // Add the completed column to the pipeline
         pipeline.append(column);
-
     });
-
 }
