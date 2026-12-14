@@ -52,7 +52,8 @@
     position: relative;
     display: flex;
     align-items: center;
-    width: 15rem;
+    width: 100%;
+    min-width: 0;
 }
 
 .search__label {
@@ -96,7 +97,165 @@
 
 
 /* ========================================
-   3. Keyboard focus styles
+   3. Pipeline stage indicators
+======================================== */
+
+.stage-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+}
+
+.stage-dot--wishlist {
+    background-color: var(--stage-wishlist);
+}
+
+.stage-dot--applied {
+    background-color: var(--stage-applied);
+}
+
+.stage-dot--interview {
+    background-color: var(--stage-interview);
+}
+
+.stage-dot--offer {
+    background-color: var(--stage-offer);
+}
+
+.stage-dot--rejected {
+    background-color: var(--stage-rejected);
+}
+
+
+/* ========================================
+   4. Application cards
+======================================== */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.card__company {
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.card__role {
+    margin-top: var(--space-1);
+    color: var(--text-muted);
+    font-size: 0.825rem;
+}
+
+.card__menu {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.card__location {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.card__salary {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+
+/* ========================================
+   5. Badges
+======================================== */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.badge--source {
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+}
+
+.badge--high {
+    background-color: #fce8e8;
+    color: #a52b2b;
+}
+
+.badge--medium {
+    background-color: #fff0d9;
+    color: #945500;
+}
+
+.badge--low {
+    background-color: #e7f4ed;
+    color: #216b45;
+}
+
+
+/* ========================================
+   6. Card footer
+======================================== */
+
+.card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.card__footer time {
+    color: var(--text);
+    font-weight: 500;
+}
+
+
+/* ========================================
+   7. Keyboard focus styles
 ======================================== */
 
 .button:focus-visible,
@@ -108,7 +267,7 @@
 
 
 /* ========================================
-   4. Reduced motion
+   8. Reduced motion
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -117,5 +276,9 @@
     *::after {
         scroll-behavior: auto;
         transition-duration: 0.01ms;
+    }
+
+    .card:hover {
+        transform: none;
     }
 }

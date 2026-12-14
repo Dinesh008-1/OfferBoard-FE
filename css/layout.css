@@ -5,7 +5,7 @@
 
 #app {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-columns: 1fr;
     min-height: 100vh;
 }
 
@@ -18,23 +18,23 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 100vh;
-    padding: var(--space-6) var(--space-4);
+    min-height: auto;
+    padding: var(--space-3);
     background-color: var(--surface);
-    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 .sidebar__top {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-3);
 }
 
 .sidebar__logo {
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    padding: 0 var(--space-2);
+    padding: var(--space-1);
 }
 
 .sidebar__logo-icon {
@@ -58,13 +58,14 @@
 
 .sidebar__nav {
     display: flex;
-    flex-direction: column;
     gap: var(--space-2);
 }
 
 .sidebar__nav-link {
     display: flex;
+    flex: 1;
     align-items: center;
+    justify-content: center;
     gap: var(--space-3);
     min-height: 2.75rem;
     padding: var(--space-3);
@@ -93,7 +94,7 @@
 }
 
 .sidebar__bottom {
-    min-height: 3rem;
+    display: none;
 }
 
 
@@ -103,7 +104,7 @@
 
 .main-content {
     min-width: 0;
-    padding: var(--space-7);
+    padding: var(--space-4);
 }
 
 
@@ -119,7 +120,7 @@
 
 .main-header__top {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--space-5);
@@ -151,7 +152,7 @@
 
 
 /* ========================================
-   5. Pipeline content placeholder
+   5. Pipeline container
 ======================================== */
 
 .pipeline-content {
@@ -159,64 +160,149 @@
     padding-top: var(--space-6);
 }
 
+.pipeline {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 17.5rem;
+    gap: var(--space-4);
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: var(--space-4);
+    align-items: start;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.pipeline::-webkit-scrollbar {
+    height: 0.5rem;
+}
+
+.pipeline::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.pipeline::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: var(--radius-lg);
+}
+
 
 /* ========================================
-   6. Responsive layout
+   6. Pipeline columns
 ======================================== */
 
-@media (max-width: 767px) {
+.pipeline__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.5rem;
+}
+
+.column-header__title-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.column-header__title {
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.column-header__count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   7. Card list
+======================================== */
+
+.column__cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+
+/* ========================================
+   8. Responsive desktop layout
+======================================== */
+
+@media (min-width: 768px) {
     #app {
-        grid-template-columns: 1fr;
+        grid-template-columns: 15rem minmax(0, 1fr);
     }
 
     .sidebar {
-        min-height: auto;
-        padding: var(--space-3);
-        border-right: none;
-        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        min-height: 100vh;
+        padding: var(--space-6) var(--space-4);
+        border-right: 1px solid var(--border);
+        border-bottom: none;
     }
 
     .sidebar__top {
-        gap: var(--space-3);
+        gap: var(--space-8);
     }
 
     .sidebar__logo {
-        padding: var(--space-1);
+        padding: 0 var(--space-2);
     }
 
     .sidebar__nav {
-        flex-direction: row;
-    }
-
-    .sidebar__nav-link {
-        flex: 1;
-        justify-content: center;
-    }
-
-    .sidebar__bottom {
-        display: none;
-    }
-
-    .main-content {
-        padding: var(--space-4);
-    }
-
-    .main-header__top {
-        align-items: flex-start;
         flex-direction: column;
     }
 
-    .main-header__actions {
-        width: 100%;
+    .sidebar__nav-link {
+        flex: initial;
+        justify-content: flex-start;
+    }
+
+    .sidebar__bottom {
+        display: block;
+        min-height: 3rem;
+    }
+
+    .main-content {
+        padding: var(--space-7);
+    }
+
+    .main-header__top {
+        align-items: center;
     }
 
     .search {
-        flex: 1;
-        min-width: 0;
-        width: auto;
+        width: 15rem;
     }
+}
 
-    .main-header__title {
-        font-size: 1.5rem;
+
+/* ========================================
+   9. Large desktop layout
+======================================== */
+
+@media (min-width: 1200px) {
+    .main-content {
+        padding: var(--space-8);
     }
 }

@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +14,7 @@
     <link rel="stylesheet" href="./css/layout.css">
     <link rel="stylesheet" href="./css/components.css">
 </head>
+
 <body>
 
     <div id="app">
@@ -52,6 +54,7 @@
 
         </aside>
 
+
         <!-- Main content -->
         <main class="main-content">
 
@@ -61,32 +64,42 @@
                 <div class="main-header__top">
 
                     <div class="main-header__heading">
+
                         <h1 class="main-header__title">Pipeline</h1>
+
                         <p class="main-header__description">
                             Manage and track your job applications.
                         </p>
+
                     </div>
+
 
                     <!-- Header actions -->
                     <div class="main-header__actions">
 
                         <div class="search">
+
                             <label class="search__label" for="application-search">
                                 Search applications
                             </label>
+
                             <span class="search__icon" aria-hidden="true">⌕</span>
+
                             <input
                                 type="search"
                                 id="application-search"
                                 class="search__input"
                                 placeholder="Search applications..."
                             >
+
                         </div>
+
 
                         <button type="button" class="button button--primary">
                             <span aria-hidden="true">+</span>
                             Add Application
                         </button>
+
 
                         <button
                             type="button"
@@ -103,14 +116,26 @@
 
             </header>
 
-            <!-- Pipeline content will be added in a later task -->
-            <section class="pipeline-content" aria-label="Job application pipeline">
+
+            <!-- Kanban pipeline -->
+            <section
+                class="pipeline-content"
+                aria-label="Job application pipeline"
+            >
+
+                <!-- JavaScript renders all five columns here -->
+                <div class="pipeline" id="pipeline"></div>
+
             </section>
 
         </main>
 
     </div>
 
+
+    <!-- JavaScript entry point -->
     <script type="module" src="./js/main.js"></script>
+
 </body>
+
 </html>
