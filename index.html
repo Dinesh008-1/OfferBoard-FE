@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OfferBoard - Track and manage your job applications.">
+
+    <title>OfferBoard</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- Application sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar__top">
+
+                <!-- Logo -->
+                <a href="#" class="sidebar__logo">
+                    <span class="sidebar__logo-icon">O</span>
+                    <span class="sidebar__logo-text">OfferBoard</span>
+                </a>
+
+                <!-- Navigation -->
+                <nav class="sidebar__nav" aria-label="Main navigation">
+
+                    <a href="#" class="sidebar__nav-link is-active" aria-current="page">
+                        <span class="sidebar__nav-icon" aria-hidden="true">▦</span>
+                        <span>Pipeline</span>
+                    </a>
+
+                    <a href="#" class="sidebar__nav-link">
+                        <span class="sidebar__nav-icon" aria-hidden="true">▥</span>
+                        <span>Statistics</span>
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- Bottom sidebar area -->
+            <div class="sidebar__bottom">
+                <!-- Future buttons will go here -->
+            </div>
+
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <!-- Main header -->
+            <header class="main-header">
+
+                <div class="main-header__top">
+
+                    <div class="main-header__heading">
+                        <h1 class="main-header__title">Pipeline</h1>
+                        <p class="main-header__description">
+                            Manage and track your job applications.
+                        </p>
+                    </div>
+
+                    <!-- Header actions -->
+                    <div class="main-header__actions">
+
+                        <div class="search">
+                            <label class="search__label" for="application-search">
+                                Search applications
+                            </label>
+                            <span class="search__icon" aria-hidden="true">⌕</span>
+                            <input
+                                type="search"
+                                id="application-search"
+                                class="search__input"
+                                placeholder="Search applications..."
+                            >
+                        </div>
+
+                        <button type="button" class="button button--primary">
+                            <span aria-hidden="true">+</span>
+                            Add Application
+                        </button>
+
+                        <button
+                            type="button"
+                            class="button button--secondary theme-toggle"
+                            aria-label="Toggle theme"
+                            title="Toggle theme"
+                        >
+                            <span aria-hidden="true">☾</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Pipeline content will be added in a later task -->
+            <section class="pipeline-content" aria-label="Job application pipeline">
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+
+/* ========================================
+   1. Application shell
+======================================== */
+
+#app {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+
+/* ========================================
+   2. Sidebar
+======================================== */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: var(--space-6) var(--space-4);
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+.sidebar__top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.sidebar__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0 var(--space-2);
+}
+
+.sidebar__logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-md);
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.sidebar__logo-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.sidebar__nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.sidebar__nav-link:hover {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+.sidebar__nav-link.is-active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.sidebar__nav-icon {
+    width: 1.25rem;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.sidebar__bottom {
+    min-height: 3rem;
+}
+
+
+/* ========================================
+   3. Main content
+======================================== */
+
+.main-content {
+    min-width: 0;
+    padding: var(--space-7);
+}
+
+
+/* ========================================
+   4. Main header
+======================================== */
+
+.main-header {
+    width: 100%;
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+}
+
+.main-header__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+}
+
+.main-header__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.main-header__title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.main-header__description {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.main-header__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+
+/* ========================================
+   5. Pipeline content placeholder
+======================================== */
+
+.pipeline-content {
+    min-width: 0;
+    padding-top: var(--space-6);
+}
+
+
+/* ========================================
+   6. Responsive layout
+======================================== */
+
+@media (max-width: 767px) {
+    #app {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+        padding: var(--space-3);
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar__top {
+        gap: var(--space-3);
+    }
+
+    .sidebar__logo {
+        padding: var(--space-1);
+    }
+
+    .sidebar__nav {
+        flex-direction: row;
+    }
+
+    .sidebar__nav-link {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .sidebar__bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: var(--space-4);
+    }
+
+    .main-header__top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .main-header__actions {
+        width: 100%;
+    }
+
+    .search {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+    }
+
+    .main-header__title {
+        font-size: 1.5rem;
+    }
+}
